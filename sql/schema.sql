@@ -1,0 +1,49 @@
+-- Run the schema provided earlier (the assistant gave a schema). Here's minimal version:
+
+
+CREATE DATABASE IF NOT EXISTS cinema_db CHARACTER SET = 'utf8mb4' COLLATE = 'utf8mb4_unicode_ci';
+USE cinema_db;
+
+
+CREATE TABLE cinema (
+cinema_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(200) NOT NULL,
+location VARCHAR(255),
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE screen (
+screen_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+cinema_id BIGINT UNSIGNED NOT NULL,
+screen_name VARCHAR(100),
+capacity INT UNSIGNED DEFAULT 0,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+CONSTRAINT fk_screen_cinema FOREIGN KEY (cinema_id) REFERENCES cinema(cinema_id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE movie (
+movie_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(300) NOT NULL,
+genre VARCHAR(100),
+duration_minutes INT UNSIGNED,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE movie_play (
+play_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+movie_id BIGINT UNSIGNED NOT NULL,
+screen_id BIGINT UNSIGNED NOT NULL,
+show_time DATETIME NOT NULL,
+base_price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+CONSTRAINT fk_play_movie FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE,
+CONSTRAINT fk_play_screen FOREIGN KEY (screen_id) REFERENCES screen(screen_id) ON DELETE CASCADE,
+UNIQUE(screen_id, show_time)
+);
+
+
+CREATE TABLE customer (
+);
